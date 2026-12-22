@@ -11,7 +11,7 @@
       "description": "VAPT-style security testing of web apps on authorized QA/staging environments",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/security-test"]
+      "skills": ["./skills/security-test", "./skills/full-vapt"]
     },
     {
       "name": "acumatica",
