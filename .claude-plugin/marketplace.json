@@ -1,0 +1,38 @@
+{
+  "name": "zingworks-skills",
+  "owner": { "name": "Zingworks" },
+  "metadata": {
+    "description": "Shared Claude skills for the Zingworks / Appstute team",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "security",
+      "description": "VAPT-style security testing of web apps on authorized QA/staging environments",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/security-test"]
+    },
+    {
+      "name": "acumatica",
+      "description": "Acumatica delivery: requirements extraction from email and the Jira-to-tested customization pipeline",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/acumatica-requirements-extraction", "./skills/acumatica-dev-pipeline"]
+    },
+    {
+      "name": "data-analysis",
+      "description": "InsightBot-style analysis of CSV/Excel data and domain dictionary authoring",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/ib-analysis", "./skills/domain-dictionary"]
+    },
+    {
+      "name": "requirements",
+      "description": "Turn BRDs/FRDs into personas, epics and frontend/backend user stories",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/frd-to-stories"]
+    }
+  ]
+}

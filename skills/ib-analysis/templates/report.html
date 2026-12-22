@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ib-skill report shell.
+     Replace everything marked {{ … }}. Delete any section that doesn't earn
+     its place — a shorter report that answers the question beats a complete
+     one that buries it. Chart <img> sources are bare relative filenames; the
+     PNGs sit next to this file so it stays portable. -->
+<title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --ground:#f6f7f9; --surface:#fff; --sunk:#eef1f4;
+    --ink:#16202a; --ink-soft:#35485c; --muted:#5d6e7e;
+    --line:#dde4ea; --accent:#1f5f8b; --accent-soft:#e8eff5;
+    --ok:#1c6b50; --ok-bg:#e8f2ee; --warn:#b4560b; --warn-bg:#fbf0e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:#0e151c; --surface:#161f29; --sunk:#111a22;
+      --ink:#e4ebf1; --ink-soft:#becbd7; --muted:#8e9eac;
+      --line:#243240; --accent:#6fb2da; --accent-soft:#16303f;
+      --ok:#6fc3a1; --ok-bg:#12261f; --warn:#e3a066; --warn-bg:#2b1d12;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ground); color:var(--ink);
+         font:16px/1.65 -apple-system,"Segoe UI",Inter,sans-serif; }
+  .wrap { max-width:940px; margin:0 auto; padding:44px 24px 90px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:32px; }
+  .kicker { color:var(--accent); font-size:.78rem; font-weight:700;
+            letter-spacing:.06em; text-transform:uppercase; }
+  h1 { font-size:1.85rem; margin:.35em 0 .3em; letter-spacing:-.01em; }
+  .meta { color:var(--muted); font-size:.87rem; }
+  h2 { font-size:1.22rem; margin:42px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1rem; margin:26px 0 8px; color:var(--ink-soft); }
+  p, li { color:var(--ink-soft); }
+  strong { color:var(--ink); }
+
+  .answer { background:var(--accent-soft); border-left:4px solid var(--accent);
+            padding:20px 24px; border-radius:0 12px 12px 0; margin-bottom:8px; }
+  .answer p { color:var(--ink); font-size:1.06rem; margin:0 0 10px; }
+  .answer p:last-child { margin-bottom:0; }
+
+  .finding { background:var(--surface); border:1px solid var(--line); border-radius:12px;
+             padding:20px 22px; margin:16px 0; }
+  .finding h3 { margin-top:0; color:var(--ink); }
+  .stat { font-size:1.5rem; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+  .stat-label { color:var(--muted); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+
+  figure { margin:18px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  figcaption { color:var(--muted); font-size:.85rem; margin-top:8px; }
+
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.92rem;
+          background:var(--surface); border-radius:10px; overflow:hidden; }
+  th,td { text-align:left; padding:9px 13px; border-bottom:1px solid var(--line); }
+  th { background:var(--sunk); font-size:.76rem; text-transform:uppercase;
+       letter-spacing:.03em; color:var(--muted); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:none; }
+
+  .verdict { display:inline-block; padding:2px 9px; border-radius:999px;
+             font-size:.74rem; font-weight:700; }
+  .verdict.supported { background:var(--ok-bg); color:var(--ok); }
+  .verdict.not-supported { background:var(--warn-bg); color:var(--warn); }
+  .verdict.insufficient { background:var(--sunk); color:var(--muted); }
+
+  .caveats { background:var(--sunk); border-radius:12px; padding:18px 22px; margin-top:16px; }
+  .caveats h2 { border:none; margin-top:0; }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line);
+           color:var(--muted); font-size:.82rem; }
+  @media print {
+    body { background:#fff; } .wrap { padding:0; } .finding { break-inside:avoid; }
+    figure { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Data analysis</div>
+  <h1>{{TITLE}}</h1>
+  <div class="meta">{{DATA_SOURCE_SUMMARY}} · {{PERIOD_COVERED}} · generated {{DATE}}</div>
+</header>
+
+<!-- 1. THE ANSWER — 2-4 sentences. Someone who reads only this box must come
+     away with the right conclusion. Put the scope constraint here if the
+     feasibility verdict was `partial`. -->
+<section class="answer">
+  <p>{{HEADLINE_ANSWER}}</p>
+</section>
+
+<!-- 2. WHAT THE EVIDENCE SHOWS — ranked by materiality. One .finding block per
+     finding, each with its numbers and, where it earns it, its chart. -->
+<h2>What the evidence shows</h2>
+
+<div class="finding">
+  <h3>{{FINDING_TITLE}}</h3>
+  <p>{{FINDING_DETAIL}}</p>
+  <figure>
+    <img src="{{CHART_FILENAME}}" alt="{{CHART_ALT}}">
+    <figcaption>{{CHART_CAPTION}}</figcaption>
+  </figure>
+</div>
+
+<!-- 3. WHAT IT MEANS — interpretation, visibly separate from the facts above.
+     Merge into the findings if short. -->
+<h2>What it means</h2>
+<p>{{INTERPRETATION}}</p>
+
+<!-- 4. WHAT TO DO — only where the evidence supports it. Delete this whole
+     section rather than padding it with generic advice. -->
+<h2>What to do</h2>
+<ul>
+  <li>{{ACTION}}</li>
+</ul>
+
+<!-- 5. WHAT THIS DOESN'T COVER — never delete this section. -->
+<div class="caveats">
+  <h2>What this doesn't cover</h2>
+  <p><strong>Confidence:</strong> {{CONFIDENCE_LEVEL}} — {{CONFIDENCE_REASON}}</p>
+  <ul>
+    <li>{{LIMITATION}}</li>
+  </ul>
+  <p>{{UNANSWERED}}</p>
+</div>
+
+<footer>
+  Generated locally from {{FILE_LIST}}. No data left this machine.
+</footer>
+
+</div>
+</body>
+</html>

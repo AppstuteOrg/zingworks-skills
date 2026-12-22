@@ -1,0 +1,28 @@
+---
+description: Analyse CSV/Excel files in a folder and answer a business question about them — profiling, domain dictionary, multi-path exploration, hypothesis testing, narrated report. Everything runs locally.
+globs: ["**/*.csv", "**/*.tsv", "**/*.xlsx", "**/*.xls"]
+alwaysApply: false
+---
+
+# Local data analysis
+
+When the user asks you to analyse spreadsheet data in this workspace — what it
+says, why a measure moved, how segments compare, or just "analyse this" —
+follow the procedure in `ib-skill/SKILL.md`.
+
+That file is a router. It names each phase and tells you which file under
+`ib-skill/references/` to read when you reach it. Open them one at a time.
+
+Non-negotiables:
+
+- Run `ib-skill/scripts/profile_data.py` first. Don't eyeball the files and
+  don't estimate numbers you haven't computed.
+- Run every generated analysis script through `ib-skill/scripts/run_task.py`.
+  It captures artifacts and blocks network access, which is what keeps the
+  user's data on their machine.
+- Never reference a column that isn't in `profile.json`.
+- Money, percentages and units carry through to the final output — see
+  `ib-skill/references/09-formatting-fidelity.md`.
+
+If `ib-skill/` sits somewhere other than the workspace root, adjust the paths
+above accordingly.

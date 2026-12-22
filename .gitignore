@@ -1,0 +1,17 @@
+# Secrets — never commit
+.env
+.env.*
+*.env
+*.pem
+*.key
+
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Outputs
+security-reports/
+.playwright-mcp/
+*.zip
