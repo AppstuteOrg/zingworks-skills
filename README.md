@@ -7,6 +7,7 @@ Shared [Claude skills](https://docs.claude.com/en/docs/agents-and-tools/agent-sk
 | Plugin | Skill | What it does |
 |---|---|---|
 | `security` | [security-test](skills/security-test) | VAPT-style security audit of a .NET + Angular (or similar) web app on an authorized QA/staging environment |
+| `security` | [full-vapt](skills/full-vapt) | Enhanced VAPT variant: adds an unauthenticated URL-only pass with ZAP/Burp passive-scan parity (per-endpoint header/cookie/disclosure checks + `runbook/12`), native headless ZAP, and verified-secret/cloud-storage coverage |
 | `acumatica` | [acumatica-requirements-extraction](skills/acumatica-requirements-extraction) | Triage project email (attachments, Fathom calls, video) and log structured requirements to a Google Sheet |
 | `acumatica` | [acumatica-dev-pipeline](skills/acumatica-dev-pipeline) | Drive an Acumatica customization story from "assigned in Jira" to "tested and ready to publish" |
 | `data-analysis` | [ib-analysis](skills/ib-analysis) | Analyse a folder of CSV/Excel files and answer a business question with a narrated report |
